@@ -1,0 +1,5 @@
+*.md text eol=lf
+/cases/**/*.cs text eol=lf
+*.pdf binary
+*.png binary
+*.zip binary
