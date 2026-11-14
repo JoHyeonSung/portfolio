@@ -11,9 +11,9 @@
 | 자료 | 내용 |
 |---|---|
 | [이력서·경력기술서](documents/resume-and-career.pdf) | 경력 요약 2쪽 + 기술 사례 7쪽 |
-| [포트폴리오 PDF](documents/portfolio.pdf) | 실제 화면과 구현 흐름을 담은 대표 사례 10쪽 |
+| [포트폴리오 PDF](documents/portfolio.pdf) | 실제 화면과 구현 흐름을 담은 대표 사례 13쪽 |
 | [Notion 포트폴리오](https://cedar-musician-64a.notion.site/Unity-40f5fa64cefe8112b950fed6a696a181) | 프로젝트 소개, 담당 범위, 구현 설명과 짧은 코드 |
-| [선정 코드 ZIP](downloads/selected-code.zip) | 핵심 코드 발췌 18개와 사례별 읽는 순서 |
+| [선정 코드 ZIP](downloads/selected-code.zip) | 핵심 코드 발췌 32개와 사례별 읽는 순서 |
 | [Google Drive 자료](https://drive.google.com/drive/folders/1J15kSgpD9eRwf320JdgehDN9a0ssUJ7b) | PDF·코드·화면 자료 모음 |
 
 ## 대표 구현 사례
@@ -25,6 +25,10 @@
 | [SandBlast / NoWait](cases/03-sandblast/README.md) | 격자 이동·정착, 같은 색 연결 제거와 상태에 따른 물리·텍스처 갱신 | [C9 · 격자 갱신](cases/03-sandblast/C9_GridManager_Optimized.cs) |
 | [NoWait 공통 시스템](cases/04-nowait/README.md) | 자원 생성·사용·해제, 광고·구매·분석 콜백, 플랫폼별 저장과 빌드 | [C1 · 자원 수명](cases/04-nowait/C1_MainController.cs) → [C3 · 게임 광고 상태](cases/04-nowait/C3_AdManager.cs) → [C2 · SDK 콜백](cases/04-nowait/C2_ADModule_Max.cs) |
 | [프라임 풋볼 매니저](cases/05-prime-football-manager/README.md) | 포메이션 준비 이후 재계산, 결과·하이라이트·턴 재생 갱신과 로딩 Task 공유 | [D1 · UI 진입](cases/05-prime-football-manager/D1_ChainUICurrentTurn.cs) → [D2 · 재계산](cases/05-prime-football-manager/D2_ChainSimulator.cs) → [D3 · 로딩](cases/05-prime-football-manager/D3_TurnAddressableManager.cs) |
+
+| [PINOPLAY 페이지 시스템](cases/06-pinoplay-system/README.md) | URI·페이지 생명주기·이력·팝업 결과, 셀 재사용과 데이터 기반 튜토리얼 | [E1 · 페이지 흐름](cases/06-pinoplay-system/E1_PageNavigator.cs) → [E4 · 목록 재사용](cases/06-pinoplay-system/E4_ScrollContentPool.cs) |
+| [RealWith 컬러링 AR](cases/07-realwith-ar/README.md) | 이미지의 공간상 위치·회전 추적, 촬영 그림의 원근 보정과 모델 텍스처 반영 | [F1 · 이미지 추적](cases/07-realwith-ar/F1_ImageTarget.cs) → [F3 · 이미지 보정](cases/07-realwith-ar/F3_ColoringOpenCV.cs) |
+| [PINOPLAY 아바타 구성](cases/08-pinoplay-avatar/README.md) | 파츠 준비·공통 본·Animator 연결, 서버 체형 데이터 반영 | [G1 · 아바타 갱신](cases/08-pinoplay-avatar/G1_AvatarBehaviour.cs) → [G3 · 본 연결](cases/08-pinoplay-avatar/G3_ModelMaker.cs) |
 
 게임플레이는 **JigSolitaire → SandBlast**, 최적화는 **Cup Blast → 자원 수명**, 공통 시스템은 **NoWait → FM24 로딩** 순서로 살펴볼 수 있습니다.
 
@@ -41,6 +45,9 @@
 
 리얼위드에서는 PINOPLAY의 화면 전환·WebSocket 채팅/SNS·커스터마이징·리소스 로딩·출시와 협업 기술 가이드를 담당했습니다. The Client에서는 VR 상호작용, AI 경로 탐색·셰이더 최적화, Timeline 제작 도구와 Oculus 출시를 담당했습니다.
 
+
+RealWith 상세 사례에서는 **페이지 시스템·목록 UI → 컬러링 AR → 아바타 구성** 순서로 코드와 구현 흐름을 확인할 수 있습니다.
+
 ## 기술과 적용 맥락
 
 - **Unity / C#** · 게임 규칙, 입력과 상태 전환, 비동기 연출
@@ -48,6 +55,8 @@
 - **GPU Instancing / Texture2D** · 반복 객체 렌더링과 격자 픽셀 표현
 - **Addressables / Localization / Task** · 콘텐츠 수명, 카테고리 캐시와 진행 중 요청 공유
 - **AppLovin MAX / Unity IAP / Firebase** · 보상·상품·게임 상태와 분석 이벤트 연결
+- **AR Foundation / OpenCV** · 이미지 위치·회전 추적, 촬영 그림 정합·원근 보정과 모델 반영
+- **페이지 생명주기 / SkinnedMeshRenderer** · 화면 이력·결과 전달과 아바타 파츠·본·체형 연결
 - **Editor / 플랫폼 API** · 콘텐츠 편집·검수, Google Play Games·iCloud 저장과 빌드 전후처리
 
 ## 자료 구성
@@ -55,7 +64,7 @@
 ```text
 README.md                     포트폴리오 안내
 documents/                    이력서·경력기술서, 포트폴리오, 자기소개서 PDF
-cases/                        대표 사례 5개와 선정 코드 .cs 18개
+cases/                        대표 사례 8개와 선정 코드 .cs 32개
 assets/                       실제 실행 화면 7개
 downloads/selected-code.zip   코드 발췌와 사례 설명 묶음
 archive/20260828/              이전 기술별 코드 선정본
@@ -65,4 +74,5 @@ archive/20260828/              이전 기술별 코드 선정본
 
 이전 기술별 선정 코드는 [보관 폴더](archive/20260828/README.md)에서 확인할 수 있습니다. 최신 설명과 코드 읽는 순서는 `cases/`를 기준으로 합니다.
 
-업데이트: 2026-11-06
+업데이트: 2026-11-14
+
