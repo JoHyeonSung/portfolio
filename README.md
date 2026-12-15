@@ -18,17 +18,29 @@
 
 ## 대표 구현 사례
 
-| 사례 | 해결한 문제와 구현 | 코드 진입점 |
-|---|---|---|
-| [Cup Blast](cases/01-cup-blast/README.md) | 이동 영역으로 충돌 후보를 좁히고 Job 의존성·결과 큐·렌더 스냅샷으로 데이터 접근 시점 분리 | [A1 · 물리와 렌더링](cases/01-cup-blast/A1_BallManager.cs) → [A2 · 후보 검사](cases/01-cup-blast/A2_BallPhysicsJob.cs) |
-| [JigSolitaire / NoWait](cases/02-jig-solitaire/README.md) | 그룹 전체 배치 검증, 기존 타일 재배치, 연출 완료 이후 그룹·클리어 판정 | [B1 · 보드 상태와 이동](cases/02-jig-solitaire/B1_JigSolitaireManager.cs) |
-| [SandBlast / NoWait](cases/03-sandblast/README.md) | 격자 이동·정착, 같은 색 연결 제거와 상태에 따른 물리·텍스처 갱신 | [C9 · 격자 갱신](cases/03-sandblast/C9_GridManager_Optimized.cs) |
-| [NoWait 공통 시스템](cases/04-nowait/README.md) | 자원 생성·사용·해제, 광고·구매·분석 콜백, 플랫폼별 저장과 빌드 | [C1 · 자원 수명](cases/04-nowait/C1_MainController.cs) → [C3 · 게임 광고 상태](cases/04-nowait/C3_AdManager.cs) → [C2 · SDK 콜백](cases/04-nowait/C2_ADModule_Max.cs) |
-| [프라임 풋볼 매니저](cases/05-prime-football-manager/README.md) | 포메이션 준비 이후 재계산, 결과·하이라이트·턴 재생 갱신과 로딩 Task 공유 | [D1 · UI 진입](cases/05-prime-football-manager/D1_ChainUICurrentTurn.cs) → [D2 · 재계산](cases/05-prime-football-manager/D2_ChainSimulator.cs) → [D3 · 로딩](cases/05-prime-football-manager/D3_TurnAddressableManager.cs) |
+- **[Cup Blast](cases/01-cup-blast/README.md)** · 이동 영역으로 충돌 후보를 좁히고, Job 의존성·결과 큐·렌더 스냅샷으로 데이터 접근 시점을 분리했습니다.
+  - 코드: [A1 · 물리와 렌더링](cases/01-cup-blast/A1_BallManager.cs) → [A2 · 후보 검사](cases/01-cup-blast/A2_BallPhysicsJob.cs)
 
-| [PINOPLAY 페이지 시스템](cases/06-pinoplay-system/README.md) | URI·페이지 생명주기·이력·팝업 결과, 셀 재사용과 데이터 기반 튜토리얼 | [E1 · 페이지 흐름](cases/06-pinoplay-system/E1_PageNavigator.cs) → [E4 · 목록 재사용](cases/06-pinoplay-system/E4_ScrollContentPool.cs) |
-| [RealWith 컬러링 AR](cases/07-realwith-ar/README.md) | 이미지의 공간상 위치·회전 추적, 촬영 그림의 원근 보정과 모델 텍스처 반영 | [F1 · 이미지 추적](cases/07-realwith-ar/F1_ImageTarget.cs) → [F3 · 이미지 보정](cases/07-realwith-ar/F3_ColoringOpenCV.cs) |
-| [PINOPLAY 아바타 구성](cases/08-pinoplay-avatar/README.md) | 파츠 준비·공통 본·Animator 연결, 서버 체형 데이터 반영 | [G1 · 아바타 갱신](cases/08-pinoplay-avatar/G1_AvatarBehaviour.cs) → [G3 · 본 연결](cases/08-pinoplay-avatar/G3_ModelMaker.cs) |
+- **[JigSolitaire / NoWait](cases/02-jig-solitaire/README.md)** · 그룹 전체의 배치 가능 여부를 확인한 뒤 기존 타일을 재배치하고, 연출이 끝나면 그룹과 클리어 여부를 판정했습니다.
+  - 코드: [B1 · 보드 상태와 이동](cases/02-jig-solitaire/B1_JigSolitaireManager.cs)
+
+- **[SandBlast / NoWait](cases/03-sandblast/README.md)** · 모래의 격자 이동·정착과 같은 색의 연결 제거를 구현하고, 상태가 바뀔 때 물리와 텍스처를 갱신했습니다.
+  - 코드: [C9 · 격자 갱신](cases/03-sandblast/C9_GridManager_Optimized.cs)
+
+- **[NoWait 공통 시스템](cases/04-nowait/README.md)** · 리소스의 생성·사용·해제, 광고·구매·분석 콜백, Android/iOS 저장과 빌드를 구현했습니다.
+  - 코드: [C1 · 자원 수명](cases/04-nowait/C1_MainController.cs) → [C3 · 게임 광고 상태](cases/04-nowait/C3_AdManager.cs) → [C2 · SDK 콜백](cases/04-nowait/C2_ADModule_Max.cs)
+
+- **[프라임 풋볼 매니저](cases/05-prime-football-manager/README.md)** · 포메이션 변경 후 경기를 재계산해 결과·하이라이트·턴 재생을 함께 갱신하고, 진행 중인 로딩 Task를 공유했습니다.
+  - 코드: [D1 · UI 진입](cases/05-prime-football-manager/D1_ChainUICurrentTurn.cs) → [D2 · 재계산](cases/05-prime-football-manager/D2_ChainSimulator.cs) → [D3 · 로딩](cases/05-prime-football-manager/D3_TurnAddressableManager.cs)
+
+- **[PINOPLAY 페이지 시스템](cases/06-pinoplay-system/README.md)** · URI 기반 화면 이동, 페이지 생명주기·이력·팝업 결과, 목록 셀 재사용과 데이터 기반 튜토리얼을 구현했습니다.
+  - 코드: [E1 · 페이지 흐름](cases/06-pinoplay-system/E1_PageNavigator.cs) → [E4 · 목록 재사용](cases/06-pinoplay-system/E4_ScrollContentPool.cs)
+
+- **[RealWith 컬러링 AR](cases/07-realwith-ar/README.md)** · 이미지의 공간상 위치·회전을 추적하고, 촬영한 그림을 원근 보정해 모델 텍스처에 반영했습니다.
+  - 코드: [F1 · 이미지 추적](cases/07-realwith-ar/F1_ImageTarget.cs) → [F3 · 이미지 보정](cases/07-realwith-ar/F3_ColoringOpenCV.cs)
+
+- **[PINOPLAY 아바타 구성](cases/08-pinoplay-avatar/README.md)** · 아바타 파츠를 준비해 공통 본과 Animator에 연결하고, 서버 체형 데이터를 적용했습니다.
+  - 코드: [G1 · 아바타 갱신](cases/08-pinoplay-avatar/G1_AvatarBehaviour.cs) → [G3 · 본 연결](cases/08-pinoplay-avatar/G3_ModelMaker.cs)
 
 게임플레이는 **JigSolitaire → SandBlast**, 최적화는 **Cup Blast → 자원 수명**, 공통 시스템은 **NoWait → FM24 로딩** 순서로 살펴볼 수 있습니다.
 
